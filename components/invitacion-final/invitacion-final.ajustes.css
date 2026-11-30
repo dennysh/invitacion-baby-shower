@@ -1,0 +1,145 @@
+/*
+  Ajustes sobre la copia fiel (invitacion-final.base.css). Solo lo permitido por ENCARGO_09:
+  A. Compatibilidad con el CSS global del sitio (Tailwind/preflight y globals.css quitan estilos del navegador en los que se apoya el original).
+  B. Fondos de los paneles: el original los fijaba con JS (style.setProperty); aquí viven en la hoja de estilos y se aplican tras pintar la entrada.
+  C. Elementos nuevos mínimos: mensaje de error y hoja de reserva.
+  D. Defectos D1-D3 del original (cambio mínimo, comentado en cada regla).
+*/
+
+/* A. Valores por defecto del navegador que el original usa sin declararlos. */
+.if-root { line-height: normal; }
+.if-root :where(p) { margin-block: 1em; }
+.if-root :where(h1, h2, h3) { font-weight: bold; }
+.if-root :where(h2) { margin-block: .83em; font-size: 1.5em; }
+.if-root :where(h3) { margin-block: 1em; font-size: 1.17em; }
+.if-root :where(figure) { margin: 1em 40px; }
+.if-root :where(legend) { padding: 0 2px; }
+.if-root :where(label) { display: inline; gap: normal; }
+.if-root :where(input, select, textarea) { width: auto; min-height: 0; padding: 0; border: 0 none; border-radius: 0; background: transparent; }
+.if-root img { max-width: none; }
+.if-root .event-name .event-name-sub { font-family: var(--if-cormorant-i), Georgia, serif; }
+.if-root .honeypot { position: absolute; display: block; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.if-root .honeypot input { width: 1px; min-height: 0; padding: 0; }
+
+/* B. Fondos de los paneles (misma imagen y mismos degradados que el original). */
+.if-root.if-ready .rsvp-screen::before {
+  background-image: linear-gradient(rgba(72, 53, 34, .22), rgba(72, 53, 34, .22)), url("/assets/invitacion-final/escena-810.webp");
+}
+.if-root.if-ready .gift-screen::before {
+  background-image: linear-gradient(rgba(72, 53, 34, .2), rgba(72, 53, 34, .2)), url("/assets/invitacion-final/escena-810.webp");
+}
+
+/* C. Mensaje de error del envío (ocupa el lugar de la nota de prototipo) y hoja de reserva. */
+.if-root .rsvp-error { margin: 13px 0 0; color: #8a3b2b; font-size: 14px; line-height: 1.4; text-align: center; }
+.if-root .rsvp-error:empty { margin: 0; }
+.if-root .rsvp-submit:disabled, .if-root .gift-explore:disabled, .if-root .gift-return-sheet:disabled { opacity: .7; cursor: default; }
+.if-root .gift-reserve:disabled { cursor: default; filter: none; }
+.if-root .gift-sheet-screen { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; background: rgba(39, 28, 20, .5); }
+.if-root .gift-sheet {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: 100%;
+  overflow: auto;
+  padding: 24px 22px 20px;
+  border: 2px solid rgba(186, 142, 72, .72);
+  border-radius: 26px;
+  color: #54381f;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 48% 8%, rgba(255,255,255,.72), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(118,81,40,.027) 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, #fff4e1, #f7e5ca 60%, #f4e0c2);
+  box-shadow: 0 26px 80px rgba(14, 9, 5, .38), inset 0 0 0 5px rgba(255, 250, 236, .48);
+  animation: panel-arrive .46s var(--ease-cinema) both;
+}
+.if-root .gift-sheet h2 { margin: 0 0 6px; color: #4f4e2d; font-size: 38px; font-weight: 400; line-height: 1.05; }
+.if-root .gift-screen .gift-sheet h2 { font-family: var(--if-vibes), cursive !important; }
+.if-root .gift-sheet p { margin: 8px 0; color: #786347; font-size: 17px; line-height: 1.35; }
+.if-root .gift-sheet-field { display: block; margin: 12px 0 4px; text-align: left; }
+.if-root .gift-sheet-field input {
+  display: block; width: 100%; min-height: 46px; padding: 11px 15px;
+  border: 1px solid rgba(143, 108, 62, .36); border-radius: 999px; outline: none;
+  color: #4d3824; background: rgba(255, 255, 255, .76); font-size: 16px;
+}
+.if-root .gift-sheet-field input:focus { border-color: #a78048; box-shadow: 0 0 0 3px rgba(183, 143, 82, .17); }
+.if-root .gift-sheet .gift-actions { margin-top: 12px; }
+.if-root .gift-sheet-stack { display: grid; gap: 8px; margin-top: 12px; }
+
+/* D1. Entrada: "UNA DULCE ESPERA" casi no se leía sobre las cortinas. Mismo tamaño y posición; solo color más oscuro, peso 700 y un halo suave. */
+.if-root .masthead .eyebrow {
+  color: #2e1b09;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(255, 244, 225, .95), 0 0 14px rgba(255, 244, 225, .7), 0 1px 0 rgba(255, 248, 234, .8);
+}
+
+/* D2. Tarjeta abierta: las ramas (mismo tamaño) tapaban el texto en celulares angostos. Se corren hacia fuera
+   (siguen recortadas por el borde de la tarjeta) y el texto corrido usa un ancho útil menor. */
+.if-root .card-branch-left { left: -22%; }
+.if-root .card-branch-right { right: -22%; }
+.if-root .event-intro { max-width: 74%; }
+
+/* D3. Panel de regalos: el ::before (inset -12px) desbordaba el contenedor y creaba barra horizontal, franja vacía abajo
+   y, al centrar un panel más alto que la pantalla, recortaba el título. El contenedor ya no desplaza; el panel se limita
+   al alto disponible y hace su propio scroll vertical. */
+.if-root .gift-screen { overflow: hidden; }
+.if-root .gift-panel { max-height: min(100%, 1440px); overflow-x: hidden; overflow-y: auto; }
+.if-root .gift-explore, .if-root .gift-return-sheet { padding: 8px 12px; }
+.if-root .gift-return-sheet {
+  width: 100%; min-height: 47px; border: 1px solid rgba(146, 116, 66, .48); border-radius: 999px;
+  color: #655039; background: linear-gradient(180deg, #fffaf0, #f1e2c9);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.42);
+  font: 700 14px Georgia, "Times New Roman", serif; cursor: pointer;
+}
+
+/* E. Galería "Nuestra dulce espera": tercer enlace de la fila (mismo estilo y separador que los otros dos) y fotos reales. */
+/* Si los tres enlaces no caben en una línea (≈360 px), el tercero baja centrado en vez de quedar cortado; ≥390 px no cambia nada. */
+.if-root .invite-links { flex-wrap: wrap; row-gap: 2px; }
+.if-root .invite-links button + button { border-left: 1px solid rgba(146, 111, 61, .48); }
+@media (max-width: 400px) { .if-root .invite-links button + button { border-left: 0; } }
+.if-root .photo-link-icon {
+  position: relative;
+  display: inline-block;
+  width: .9em; height: .72em;
+  margin: .1em .35em 0 .08em;
+  border: 1.4px solid currentColor;
+  border-radius: .12em;
+}
+.if-root .photo-link-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: .3em; height: .3em;
+  transform: translate(-50%, -50%);
+  border: 1.2px solid currentColor;
+  border-radius: 50%;
+}
+.if-root .memory-photo {
+  position: relative;
+  min-height: 190px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #e5dac2;
+}
+.if-root .memory-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 560px) { .if-root .memory-photo { min-height: 150px; } }
+
+/* F. Compras en farmacia, dirección de entrega y aporte (E10): solo reutilizan colores, letras y botones ya existentes. */
+.if-root a.gift-explore { display: flex; align-items: center; justify-content: center; padding: 8px 12px; text-decoration: none; text-align: center; }
+.if-root .gift-explore:focus-visible, .if-root .gift-return-sheet:focus-visible, .if-root .gift-qr-toggle:focus-visible { outline: 3px solid #a78048; outline-offset: 2px; }
+.if-root .gift-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.if-root .gift-stores { margin-top: 10px; }
+.if-root .gift-stores p { margin: 6px 0; font-size: 15px; }
+.if-root .gift-sheet .gift-address { padding: 9px 12px; border: 1px dashed rgba(154, 127, 79, .5); border-radius: 12px; color: #54381f; background: rgba(255, 250, 239, .6); font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+.if-root .gift-copy-status { display: block; min-height: 1.2em; margin-top: 4px; color: #6f7446; font: 700 13px system-ui, sans-serif; }
+.if-root .gift-option { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(146, 116, 66, .3); }
+.if-root .gift-sheet .gift-option h3 { margin: 0 0 8px; color: #4f4e2d; font: 700 17px Georgia, "Times New Roman", serif; }
+.if-root .gift-sheet .gift-option-note { margin: 10px 0 0; color: #8d7a5e; font: 12px/1.4 system-ui, sans-serif; }
+.if-root .gift-qr-toggle { display: block; margin: 0 auto; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.if-root .gift-qr { display: block; width: 150px; height: auto; border: 1px solid rgba(146, 116, 66, .3); border-radius: 12px; background: #fff; }
+.if-root .gift-qr.gift-qr-grande { width: min(100%, 320px); }
+.if-root .gift-data { margin: 0 0 10px; text-align: left; }
+.if-root .gift-data div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid rgba(146, 116, 66, .2); }
+.if-root .gift-data dt { color: #786347; font-size: 14px; }
+.if-root .gift-data dd { margin: 0; color: #54381f; font-weight: 700; font-size: 15px; overflow-wrap: anywhere; text-align: right; }
+.if-root .gift-product-image-aporte { object-fit: contain; background: #f5e5c9; }

@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "babyshower",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "babyshower.dennysh.com", "custom_domain": true }],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://babyshower.dennysh.com",
+    "DATA_BACKEND": "memoria",
+    "SITE_MODE": "prueba"
+  },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+}
